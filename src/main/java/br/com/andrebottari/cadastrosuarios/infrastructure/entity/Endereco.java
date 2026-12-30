@@ -1,4 +1,4 @@
-package com.banco.desenvolvendo_spring.infrastructure.entity;
+package br.com.andrebottari.cadastrosuarios.infrastructure.entity;
 
 import java.util.List;
 

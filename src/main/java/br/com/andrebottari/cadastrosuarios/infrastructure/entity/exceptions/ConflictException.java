@@ -1,4 +1,4 @@
-package com.banco.desenvolvendo_spring.infrastructure.entity.exceptions;
+package br.com.andrebottari.cadastrosuarios.infrastructure.entity.exceptions;
 
 public class ConflictException extends RuntimeException{ 
     public ConflictException(String mensagem) {

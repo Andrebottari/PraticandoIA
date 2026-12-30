@@ -1,4 +1,4 @@
-package com.banco.desenvolvendo_spring.infrastructure.entity;
+package br.com.andrebottari.cadastrosuarios.infrastructure.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,12 +1,12 @@
-package com.banco.desenvolvendo_spring.controller;
+package br.com.andrebottari.cadastrosuarios.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.banco.desenvolvendo_spring.business.UsuarioService;
-import com.banco.desenvolvendo_spring.infrastructure.entity.Usuario;
+import br.com.andrebottari.cadastrosuarios.business.UsuarioService;
+import br.com.andrebottari.cadastrosuarios.infrastructure.entity.Usuario;
 
 import lombok.RequiredArgsConstructor;
 

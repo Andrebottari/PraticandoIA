@@ -1,8 +1,8 @@
-package com.banco.desenvolvendo_spring.infrastructure.entity.repository;
+package br.com.andrebottari.cadastrosuarios.infrastructure.entity.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import com.banco.desenvolvendo_spring.infrastructure.entity.Telefone;
+import br.com.andrebottari.cadastrosuarios.infrastructure.entity.Telefone;
 @Repository
 public interface TelefoneRepository extends JpaRepository<Telefone, Long>{
     

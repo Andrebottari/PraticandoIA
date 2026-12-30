@@ -1,11 +1,11 @@
-package com.banco.desenvolvendo_spring.business;
+package br.com.andrebottari.cadastrosuarios.business;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.banco.desenvolvendo_spring.infrastructure.entity.Usuario;
-import com.banco.desenvolvendo_spring.infrastructure.entity.exceptions.ConflictException;
-import com.banco.desenvolvendo_spring.infrastructure.entity.repository.UsuarioRepository;
+import br.com.andrebottari.cadastrosuarios.infrastructure.entity.Usuario;
+import br.com.andrebottari.cadastrosuarios.infrastructure.entity.exceptions.ConflictException;
+import br.com.andrebottari.cadastrosuarios.infrastructure.entity.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service

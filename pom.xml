@@ -8,11 +8,11 @@
 		<version>4.0.6</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.banco</groupId>
-	<artifactId>desenvolvendo-spring</artifactId>
+	<groupId>br.com.andrebottari</groupId>
+	<artifactId>cadastro-usuarios-spring</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>Cadastro de Usuários com Spring Boot</name>
+	<description>Protótipo pessoal para estudar Spring Boot, APIs REST, JPA e PostgreSQL.</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -42,10 +42,9 @@
 		</dependency>
 
 		<dependency>
-    		<groupId>org.projectlombok</groupId>
-    		<artifactId>lombok-maven-plugin</artifactId>
-    		<version>1.18.20.0</version>
-    		<scope>compile</scope>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
 		</dependency>
 
 		<dependency>
