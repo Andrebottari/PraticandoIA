@@ -1,134 +1,65 @@
-# Cadastro de Usuários com Spring Boot
+# Praticando IA
 
-Este é um projeto pessoal de aprendizado exploratório, feito esporadicamente para entender tecnologias usadas no desenvolvimento de aplicações Java. A ideia foi praticar Spring Boot, criação de uma API REST, organização em camadas, persistência com JPA e conexão com PostgreSQL.
+Este repositório reúne estudos e projetos de inteligência artificial e aprendizagem automática. O primeiro material é o modelo final de um trabalho prático académico de Dados e Aprendizagem Automática, desenvolvido em grupo no mestrado.
 
-Não é um sistema completo nem foi preparado para uso em produção. É um registro de aprendizado e pode ter limitações e decisões que seriam diferentes em uma aplicação real.
+O notebook representa a solução final escolhida pelo grupo para uma competição de classificação. Este repositório pessoal organiza apenas esse artefacto final para consulta e estudo; o modelo não é apresentado como trabalho individual. Os nomes dos participantes foram omitidos.
 
-## O que o projeto faz
+## Modelo final
 
-O projeto oferece uma API HTTP para cadastrar usuários. Cada cadastro pode conter nome, e-mail, senha, endereços e telefones. O identificador do usuário é criado pelo banco de dados.
+O objetivo é prever `AGE_RANGE`, uma de 16 faixas etárias, usando respostas de um inquérito de saúde e perfil socioeconómico. A métrica principal é o Macro F1, que dá importância semelhante a cada faixa, mesmo quando algumas têm menos exemplos.
 
-O fluxo principal é:
+O notebook final combina cinco modelos com média simples das probabilidades:
 
-1. A API recebe os dados em uma requisição `POST /usuario`.
-2. O controller encaminha os dados para a camada de serviço.
-3. O serviço verifica se já existe um usuário com aquele e-mail.
-4. O repositório Spring Data JPA grava o usuário e seus dados relacionados no PostgreSQL.
+- Frank & Hall com XGBoost, uma forma de transformar a classificação ordinal em decisões binárias ordenadas.
+- Data Replication Method (DRM) com XGBoost.
+- XGBoost multiclasse com suavização ordinal das faixas vizinhas.
+- DRM com LightGBM.
+- Uma rede neuronal pequena implementada com NumPy.
 
-## Tecnologias estudadas
+Antes do treino, o notebook trata respostas em falta e categorias, converte variáveis para formatos úteis e cria atributos derivados. A solução também usa relações do questionário e do agregado familiar para limitar previsões incompatíveis com algumas faixas etárias. A avaliação usa validação cruzada estratificada de cinco partes, com semente 42.
 
-- Java 17 ou superior
-- Spring Boot e Spring MVC para receber requisições HTTP
-- Spring Data JPA e Hibernate para mapear objetos Java para tabelas do banco
-- PostgreSQL como banco de dados
-- Maven para baixar dependências, compilar e executar o projeto
-- Lombok para reduzir código repetitivo em algumas classes
+O relatório do trabalho de origem indica Macro F1 OOF de 0,5207 e pontuação pública de 0,52 para a submissão selecionada. Estes são resultados reportados pelo grupo, não uma execução feita neste repositório. A pontuação pública é calculada apenas numa parte dos dados de teste.
 
-## Organização do código
+## Conteúdo
 
-```text
-src/main/java/br/com/andrebottari/cadastrosuarios/
-  controller/                 recebe as requisições da API
-  business/                   contém as regras de negócio
-  infrastructure/entity/      representa usuários, endereços e telefones
-  infrastructure/entity/repository/
-                               acessa os dados usando Spring Data JPA
-```
+- `codigo/modelo_v4_final.ipynb`: notebook integrado do modelo final, incluindo preparação, comparação, combinação, avaliação e criação do ficheiro de submissão.
+- `requirements.txt`: versões das bibliotecas Python usadas na reexecução documentada.
 
-O controller disponibiliza o endpoint `POST /usuario`. O serviço contém a verificação de e-mail, e o repositório fornece operações de persistência. As entidades `Usuario`, `Endereco` e `Telefone` representam os dados salvos.
+Os dados oficiais não estão incluídos. O notebook trabalha com `dataset_train.csv` e `dataset_test_X.csv`, disponíveis na competição [DAA no Kaggle](https://www.kaggle.com/competitions/DAA). Obtém os ficheiros através da competição e respeita os respetivos termos de utilização.
 
-## Requisitos
+## Como executar
 
-- JDK 17 ou superior
-- PostgreSQL em execução
-- Um banco chamado `db_usuario`, ou outro nome informado pela variável `DB_URL`
+Requisitos: Python 3.13, Jupyter e os dois ficheiros CSV oficiais.
 
-## Configuração do banco
+1. Na raiz do repositório, instala as dependências:
 
-Por padrão, a aplicação tenta acessar `jdbc:postgresql://localhost:5432/db_usuario` com o usuário `postgres`. A senha deve ser fornecida pela variável de ambiente `DB_PASSWORD`; não há senha de banco gravada no projeto.
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-No Linux ou macOS, configure as variáveis no terminal antes de executar:
+2. Cria `codigo/DAA/` e coloca nela os dois ficheiros da competição:
 
-```bash
-export DB_URL="jdbc:postgresql://localhost:5432/db_usuario"
-export DB_USERNAME="postgres"
-export DB_PASSWORD="sua-senha-local"
-```
+   ```text
+   codigo/
+     DAA/
+       dataset_train.csv
+       dataset_test_X.csv
+     modelo_v4_final.ipynb
+   ```
 
-No PowerShell:
+3. Inicia o Jupyter com `codigo/` como diretório de trabalho e abre `modelo_v4_final.ipynb`:
 
-```powershell
-$env:DB_URL = "jdbc:postgresql://localhost:5432/db_usuario"
-$env:DB_USERNAME = "postgres"
-$env:DB_PASSWORD = "sua-senha-local"
-```
+   ```bash
+   cd codigo
+   jupyter notebook modelo_v4_final.ipynb
+   ```
 
-Se seu banco usar outra porta, nome ou usuário, ajuste os valores. A aplicação está configurada para atualizar o esquema localmente com `spring.jpa.hibernate.ddl-auto=update`; isso é conveniente para estudo, mas não substitui migrações controladas em um sistema real.
+4. Executa as células pela ordem apresentada. O treino completo pode demorar e os resultados podem variar com o hardware e o ambiente. A última parte cria `submissao_v4_final.csv`.
 
-## Executar
+## Tecnologias
 
-Com o PostgreSQL ativo e as variáveis configuradas, execute na raiz deste repositório:
+Python, pandas, NumPy, scikit-learn, XGBoost, LightGBM, matplotlib e seaborn. O SHAP é usado para uma visualização interpretável opcional.
 
-```bash
-./mvnw spring-boot:run
-```
+## Origem do trabalho
 
-No Windows, use:
-
-```powershell
-./mvnw.cmd spring-boot:run
-```
-
-A API ficará disponível em `http://localhost:8080`. Para compilar e executar os testes:
-
-```bash
-./mvnw test
-```
-
-Os testes de contexto também precisam conseguir conectar ao banco configurado.
-
-## Exemplo de requisição
-
-Com a aplicação em execução, envie um cadastro para `POST http://localhost:8080/usuario` com o cabeçalho `Content-Type: application/json`:
-
-```json
-{
-  "nome": "Maria Exemplo",
-  "email": "maria@example.com",
-  "senha": "troque-por-um-valor-local",
-  "enderecos": [
-    {
-      "rua": "Rua das Flores",
-      "numero": 123,
-      "complemento": "Apto 4",
-      "cidade": "São Paulo",
-      "estado": "SP",
-      "cep": "01000-000"
-    }
-  ],
-  "telefones": [
-    {
-      "ddd": "11",
-      "numero": "999999999"
-    }
-  ]
-}
-```
-
-Um exemplo usando `curl`:
-
-```bash
-curl -X POST http://localhost:8080/usuario \
-  -H "Content-Type: application/json" \
-  -d '{"nome":"Maria Exemplo","email":"maria@example.com","senha":"troque-por-um-valor-local"}'
-```
-
-## Limitações conhecidas
-
-- É um protótipo de estudo: não tem autenticação nem autorização.
-- A senha ainda é tratada como texto comum e a resposta da API pode incluir os dados da entidade. Não use senhas reais nem dados pessoais.
-- Há validação limitada dos dados recebidos e o tratamento de erros é básico.
-- O banco é local e o esquema é atualizado automaticamente para facilitar os testes.
-- A aplicação não cria usuários de exemplo ao iniciar; os dados são enviados pela API.
-
-Esses pontos fazem parte do estado atual do exercício e indicam assuntos que poderiam ser estudados em uma próxima etapa, como validação, DTOs, hash de senha, tratamento padronizado de erros e testes isolados.
+Trabalho prático de grupo da unidade curricular de Dados e Aprendizagem Automática, mestrado, ano letivo 2026/2027. A implementação final foi integrada no repositório académico do grupo; este repositório contém apenas o notebook final e as dependências necessárias para o estudar.
